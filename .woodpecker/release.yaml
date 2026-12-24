@@ -4,7 +4,7 @@ when:
 
 steps:
   - name: release
-    image: node:24
+    image: node:26
     environment:
       WEB_EXT_API_KEY:
         from_secret: WEB_EXT_API_KEY

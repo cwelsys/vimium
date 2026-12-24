@@ -6,7 +6,7 @@ when:
 
 steps:
   - name: test
-    image: node:24
+    image: node:26
     commands:
       - npm ci --prefix cwel --ignore-scripts --no-audit --no-fund
       - export PATH="$PWD/cwel/node_modules/.bin:$PATH"
