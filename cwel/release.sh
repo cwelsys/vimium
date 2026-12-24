@@ -10,7 +10,7 @@ xpi=${link##*/}
 api=$(echo "$link" | sed -E 's|^(https://[^/]+)/([^/]+/[^/]+)/releases/.*|\1/api/v1/repos/\2|')
 cwel/build.sh
 rm -rf web-ext-artifacts
-npx --yes web-ext sign --source-dir dist/cwel --artifacts-dir web-ext-artifacts --channel unlisted
+cwel/node_modules/.bin/web-ext sign --source-dir dist/cwel --artifacts-dir web-ext-artifacts --channel unlisted
 cp web-ext-artifacts/*.xpi "$xpi"
 id=$(curl -fsS -H "Authorization: token $FORGEJO_TOKEN" -H "Content-Type: application/json" -d "{\"tag_name\":\"$tag\",\"name\":\"$tag\"}" "$api/releases" | node -e 'console.log(JSON.parse(require("fs").readFileSync(0,"utf8")).id)')
 curl -fsS -H "Authorization: token $FORGEJO_TOKEN" -F "attachment=@$xpi" "$api/releases/$id/assets?name=$xpi" >/dev/null

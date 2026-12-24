@@ -7,10 +7,10 @@ when:
 steps:
   - name: test
     image: node:24
-    environment:
-      DENO: npx --yes deno@2.9.5
     commands:
-      - $DENO lint
-      - $DENO run -A make.js test-unit
+      - npm ci --prefix cwel --ignore-scripts --no-audit --no-fund
+      - export PATH="$PWD/cwel/node_modules/.bin:$PATH"
+      - deno lint
+      - deno run -A make.js test-unit
       - cwel/build.sh
-      - npx --yes web-ext lint --self-hosted --source-dir dist/cwel
+      - web-ext lint --self-hosted --source-dir dist/cwel
