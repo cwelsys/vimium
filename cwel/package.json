@@ -1,0 +1,9 @@
+{
+  "name": "vimium-cwel",
+  "private": true,
+  "devDependencies": {
+    "deno": "^2.9.5",
+    "json5": "^2.2.3",
+    "web-ext": "^10.10.0"
+  }
+}
